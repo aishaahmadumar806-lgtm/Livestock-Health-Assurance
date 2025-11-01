@@ -123,5 +123,31 @@
     payout-amount: (var-get payout-amount) })
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Additional helpers (pure, read-only)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+(define-read-only (will-trigger (count uint))
+  (>= count (var-get threshold)))
+
+(define-read-only (window-valid (duration uint))
+  (<= duration (var-get window-size)))
+
+(define-read-only (has-observation (herd-id uint) (start uint))
+  (is-some (map-get? observations { herd-id: herd-id, start: start })))
+
+(define-read-only (payout-exists (id uint))
+  (is-some (map-get? payouts { id: id })))
+
+(define-read-only (version)
+  "0.1.0")
+
+;; ---------------------------------------------------------------------------
+;; Notes:
+;; - This demo purposefully avoids token transfers.
+;; - Payouts are represented via a map and events for transparency.
+;; - No traits or cross-contract calls are used.
+;; - Configuration is guarded by an owner set via `bootstrap`.
+;; ---------------------------------------------------------------------------
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; End of threshold-trigger
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
